@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Protection</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    @media(max-width:768px){
+
+.menu-toggle{display:block;}
+
+.nav{
+  position:absolute;
+  top:70px;
+  left:0;
+  width:100%;
+  background:#ffffff; /* FIXED: solid white bg */
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  padding:20px 0;
+  box-shadow:0 10px 20px rgba(0,0,0,0.15); /* adds depth */
+  z-index:999; /* FIXED: stay above hero */
+}
+
+.nav a{
+  padding:12px 0;
+  width:100%;
+  text-align:center;
+  border-bottom:1px solid #eee;
+}
+
+.nav a:last-child{
+  border-bottom:none;
+}
+
+.nav.active{
+  display:flex;
+}
+.logo img{width:90px;}
+
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:#fff;color:#111;line-height:1.6;}
+
+.header{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;border-bottom:1px solid #eee;position:relative;}
+.nav{display:flex;gap:20px;}
+.nav a{text-decoration:none;color:#333;}
+.menu-toggle{display:none;font-size:26px;cursor:pointer;}
+.hero{
+  position:relative;
+  background:url('main.jpg') center/cover no-repeat;
+  color:#fff;
+  padding:120px 40px;
+  text-align:center;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.6); /* dark overlay */
+  z-index:0;
+}
+
+.hero h1,
+.hero p,
+.hero .btn{
+  position:relative;
+  z-index:1;
+}
+
+.hero h1{font-size:48px;margin-bottom:20px;}
+.hero p{max-width:700px;margin:auto;margin-bottom:25px;}
+.btn{background:#fff;color:#c01818;padding:14px 28px;border-radius:6px;text-decoration:none;font-weight:600;}
+
+.stats{display:flex;justify-content:space-around;padding:40px;background:#111;color:#fff;flex-wrap:wrap;text-align:center;}
+
+.features{padding:80px 40px;text-align:center;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;margin-top:40px;}
+.box{padding:30px;border:1px solid #eee;border-radius:12px;transition:0.3s;}
+.box {
+    padding: 30px;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    transition: 0.3s;
+    background-color: #c01818;
+    color: white;
+}
+.box:hover{transform:translateY(-8px);border-color:#c01818;}
+
+.split{display:flex;align-items:center;justify-content:space-between;padding:80px 40px;gap:40px;flex-wrap:wrap;}
+.split img{width:350px;border-radius:12px;}
+
+.banner{background:#f5f5f5;padding:80px 40px;text-align:center;}
+
+.pricing{padding:80px 40px;text-align:center;background:#fff9f9;}
+.cards{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:30px;}
+.card{background:#fff;border:1px solid #eee;padding:30px;border-radius:12px;width:260px;transition:0.3s;}
+.card:hover{transform:scale(1.05);}
+
+.steps{padding:80px 40px;text-align:center;}
+.steps .grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+
+.reviews{padding:80px 40px;background:#111;color:#fff;text-align:center;}
+
+.cta{background:#c01818;color:#fff;text-align:center;padding:80px;}
+.cta button{background:#fff;color:#c01818;border:none;padding:14px 30px;border-radius:6px;margin-top:15px;}
+
+footer{background:#000;color:#aaa;text-align:center;padding:30px;}
+
+@media(max-width:768px){
+.menu-toggle{display:block;}
+.nav{position:absolute;top:70px;left:0;width:100%;background:#fff;display:none;flex-direction:column;align-items:center;}
+.nav.active{display:flex;}
+.hero h1{font-size:32px;}
+.split{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<div class="logo">
+    <img src="McAfee.svg">
+  </div>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<div class="nav" id="navMenu">
+
+<a href="#security">Security</a>
+<a href="#plans">Plans</a>
+<a href="#support">Support</a>
+</div>
+</div>
+
+<div class="hero">
+<h1>Next-Gen Cyber Security Protection</h1>
+<p>Secure your digital life with advanced protection, identity monitoring, and 24/7 expert support.</p>
+<a href="tel:+1-820-235-1289" class="btn">Call Now: +1 (820) 235-1289</a>
+</div>
+
+<div class="stats">
+<div><h3>50K+</h3><p>Users</p></div>
+<div><h3>24/7</h3><p>Support</p></div>
+<div><h3>99%</h3><p>Protection</p></div>
+<div><h3>Fast</h3><p>Response</p></div>
+</div>
+
+<div class="features" id="security">
+<h2>Core Protection Features</h2>
+<div class="grid">
+<div class="box">🛡️ Real-Time Protection</div>
+<div class="box">🔒 Identity Security</div>
+<div class="box">🌐 Safe Browsing</div>
+<div class="box">⚡ Fast Performance</div>
+</div>
+</div>
+
+<div class="split">
+<div>
+<h2>Advanced Threat Detection</h2>
+<p>AI-powered security detects and blocks threats before they harm your system.</p>
+</div>
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+</div>
+
+<div class="split">
+<img src="https://images.unsplash.com/photo-1563986768609-322da13575f3">
+<div>
+<h2>Identity Monitoring</h2>
+<p>Protect your personal information from breaches and fraud.</p>
+</div>
+</div>
+
+<div class="banner" style="background:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b') center/cover no-repeat;color:#fff;position:relative;">
+<div style="background:rgba(0,0,0,0.6);padding:80px 40px;">
+<h2>Why Thousands Trust Us</h2>
+<p>Reliable, fast, and secure solutions trusted by users worldwide.</p>
+</div>
+</div>
+
+<div class="pricing" id="plans">
+<h2>Choose Your Plan</h2>
+<div class="cards">
+<div class="card"><h3>Basic</h3><p>1 Device</p></div>
+<div class="card"><h3>Standard</h3><p>3 Devices</p></div>
+<div class="card"><h3>Premium</h3><p>10 Devices</p></div>
+</div>
+</div>
+
+<div class="steps">
+<h2>How It Works</h2>
+<div class="grid">
+<div class="box">1. Call Support</div>
+<div class="box">2. Get Assistance</div>
+<div class="box">3. Stay Protected</div>
+</div>
+</div>
+
+<div class="reviews">
+<h2>Customer Reviews</h2>
+<p>★★★★★ Excellent service</p>
+<p>★★★★★ Very reliable protection</p>
+</div>
+
+<div class="cta" id="support">
+<h2>Secure Your Devices Today</h2>
+<button onclick="callNow()">Call +1 (820) 235-1289</button>
+</div>
+
+<footer>
+<p>© 2026 Smart Protection</p>
+</footer>
+
+<script>
+function toggleMenu(){document.getElementById('navMenu').classList.toggle('active');}
+function callNow(){window.location.href='tel:+18202351289';}
+</script>
+
+</body>
+</html>
